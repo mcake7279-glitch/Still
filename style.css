@@ -1,0 +1,140 @@
+/* The whole palette is 4 colours, matching the B1 spec */
+:root {
+  --bg: #F9E4EA;      /* pastel pink background */
+  --card: #FFFFFF;    /* white surfaces */
+  --text: #3A2E34;    /* dark text */
+  --accent: #A44A68;  /* buttons, white text on this passes contrast */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;            /* 16px minimum */
+  line-height: 1.5;
+}
+
+/* Single column keeps it working at 360px with no sideways scroll */
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 16px 8px;
+  text-align: center;
+}
+
+.greeting { font-size: 1.75rem; margin: 8px 0 24px; }
+.label { font-size: 1rem; font-weight: normal; margin: 0 0 12px; }
+
+.chips {
+  display: flex;
+
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.chip {
+  min-height: 44px;           /* touch target spec */
+  min-width: 44px;
+  padding: 8px 18px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--card);
+  border: 2px solid var(--card);
+  border-radius: 22px;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.mood-message {
+  min-height: 3em;
+  margin: 16px 0 0;
+}
+
+.start-area { margin: 32px 0; }
+
+.start-btn {
+  width: 200px;
+  height: 200px;
+  border: none;
+  border-radius: 50%;
+
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+.start-btn:focus-visible,
+.chip:focus-visible,
+.footer-links a:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+.caption { margin: 16px 0 0; }
+
+.footer {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  text-align: center;
+}
+.promise { margin: 0 0 8px; }
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.footer-links a,
+.back {
+  display: inline-flex;
+  align-items: center;
+
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+/* Info sections stay hidden until their link is clicked (:target) */
+.info {
+  display: none;
+  max-width: 480px;
+  margin: 16px auto;
+  padding: 16px;
+  background: var(--card);
+  border-radius: 12px;
+}
+.info:target { display: block; }
+/* Tip card, hidden until a mood is chosen */
+.tip-card {
+  margin: 16px 0 0;
+  padding: 16px;
+  background: var(--card);
+  border-radius: 12px;
+  text-align: left;
+}
+.tip-title { margin: 0 0 8px; font-size: 1rem; }
+.tip-card p { margin: 0; }
+
+/* Audio progress */
+.player { margin-top: 16px; }
+
+progress {
+  width: 100%;
+  max-width: 300px;
+  height: 12px;
+  accent-color: var(--accent);
+}
+
+.time-left,
+.track-name { margin: 8px 0 0; }
