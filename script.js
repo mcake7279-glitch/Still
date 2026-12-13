@@ -1,11 +1,10 @@
-// ---- EDIT THIS PART ----
-// These names must match your mp3 files in the repo exactly (capitals, spaces, .mp3).
-const DEFAULT_AUDIO = "okay.mp3"; // plays when no mood is selected
+/
+const DEFAULT_AUDIO = "audio/okay.mp3"; // plays when no mood is selected
 const MOODS = {
-  stressed: {message: "Your shoulders can drop now. Nothing needs solving tonight.", tip: "Tip: write tomorrow's worries on paper so your brain can let go of them.", audio: "stressed.mp3"},
-  wired:    {message: "Your mind is busy. Let it slow down one breath at a time.", tip: "Tip: put your screen away 30 minutes before sleep.", audio: "wired.mp3"},
-  tired:    {message: "Good. Your body already knows what to do.", tip: "Tip: keep your wake up time steady, even on weekends.", audio: "tired.mp3"},
-  okay:     {message: "Nice. A calm five minutes will make tomorrow easier.", tip: "Tip: dim the lights as you listen.", audio: "okay.mp3"}
+  stressed: {message: "Your shoulders can drop now. Nothing needs solving tonight.", tip: "Tip: write tomorrow's worries on paper so your brain can let go of them.", audio: "audio/stressed.mp3"},
+  wired:    {message: "Your mind is busy. Let it slow down one breath at a time.", tip: "Tip: put your screen away 30 minutes before sleep.", audio: "audio/wired.mp3"},
+  tired:    {message: "Good. Your body already knows what to do.", tip: "Tip: keep your wake up time steady, even on weekends.", audio: "audio/tired.mp3"},
+  okay:     {message: "Nice. A calm five minutes will make tomorrow easier.", tip: "Tip: dim the lights as you listen.", audio: "audio/okay.mp3"}
 };
 const GREETINGS = ["Good to see you.", "Hey, welcome to Still.", "You made it. Take a breath.", "Glad you stopped by."];
 // ------------------------
