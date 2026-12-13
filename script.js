@@ -1,4 +1,3 @@
-/
 const DEFAULT_AUDIO = "audio/okay.mp3"; // plays when no mood is selected
 const MOODS = {
   stressed: {message: "Your shoulders can drop now. Nothing needs solving tonight.", tip: "Tip: write tomorrow's worries on paper so your brain can let go of them.", audio: "audio/stressed.mp3"},
