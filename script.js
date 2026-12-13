@@ -1,12 +1,11 @@
-const DEFAULT_AUDIO = "audio/okay.mp3"; // plays when no mood is selected
+const DEFAULT_AUDIO = "okay.mp3";
 const MOODS = {
-  stressed: {message: "Your shoulders can drop now. Nothing needs solving tonight.", tip: "Tip: write tomorrow's worries on paper so your brain can let go of them.", audio: "audio/stressed.mp3"},
-  wired:    {message: "Your mind is busy. Let it slow down one breath at a time.", tip: "Tip: put your screen away 30 minutes before sleep.", audio: "audio/wired.mp3"},
-  tired:    {message: "Good. Your body already knows what to do.", tip: "Tip: keep your wake up time steady, even on weekends.", audio: "audio/tired.mp3"},
-  okay:     {message: "Nice. A calm five minutes will make tomorrow easier.", tip: "Tip: dim the lights as you listen.", audio: "audio/okay.mp3"}
+  stressed: {message: "Your shoulders can drop now. Nothing needs solving tonight.", tip: "Tip: write tomorrow's worries on paper so your brain can let go of them.", audio: "stressed.mp3"},
+  wired:    {message: "Your mind is busy. Let it slow down one breath at a time.", tip: "Tip: put your screen away 30 minutes before sleep.", audio: "wired.mp3"},
+  tired:    {message: "Good. Your body already knows what to do.", tip: "Tip: keep your wake up time steady, even on weekends.", audio: "tired.mp3"},
+  okay:     {message: "Nice. A calm five minutes will make tomorrow easier.", tip: "Tip: dim the lights as you listen.", audio: "okay.mp3"}
 };
 const GREETINGS = ["Good to see you.", "Hey, welcome to Still.", "You made it. Take a breath.", "Glad you stopped by."];
-// ------------------------
 
 const $ = id => document.getElementById(id);
 const chips = document.querySelectorAll(".chip");
@@ -14,7 +13,7 @@ const playBtn = $("play"), fill = $("fill"), timeEl = $("time"), errEl = $("erro
 const bar = document.querySelector(".bar");
 const audio = new Audio();
 audio.preload = "none";
-let current = null; // nothing is saved anywhere, this only lives while the page is open
+let current = null;
 
 $("greeting").textContent = GREETINGS[Math.floor(Math.random() * GREETINGS.length)];
 
@@ -45,7 +44,7 @@ function selectMood(mood){
 }
 
 chips.forEach(chip => chip.addEventListener("click", () => {
-  selectMood(current === chip.dataset.mood ? null : chip.dataset.mood); // tap again to deselect
+  selectMood(current === chip.dataset.mood ? null : chip.dataset.mood);
 }));
 
 playBtn.addEventListener("click", () => {
@@ -73,7 +72,7 @@ audio.addEventListener("timeupdate", () => {
   fill.style.width = pct + "%";
   bar.setAttribute("aria-valuenow", Math.round(pct));
   timeEl.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0") + " left";
-  if (left <= 10) audio.volume = Math.max(0, left / 10); // fade out so it doesn't wake you
+  if (left <= 10) audio.volume = Math.max(0, left / 10);
 });
 audio.addEventListener("ended", () => { playBtn.textContent = "Start wind down"; audio.volume = 1; });
 
